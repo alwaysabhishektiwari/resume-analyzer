@@ -1,175 +1,75 @@
-# 🚀 AI Resume Skill Analyzer
+# 🚀 AI Resume Screening SaaS
 
-An AI-powered Resume Skill Analyzer that compares a candidate's resume against a Job Description (JD) to evaluate technical skill compatibility.
+An AI-powered Resume Screening SaaS that analyzes a candidate's resume against a Job Description (JD) using **Google Gemini AI**. The platform automatically extracts technical skills, identifies skill gaps, calculates an ATS-style match score, and generates an AI-powered hiring verdict with supporting insights.
 
-The application extracts technical skills from both the uploaded resume and the provided job description using Google's Gemini AI, compares them, calculates a match percentage, and generates a hiring verdict with supporting reasons.
-
-This project was developed as part of the Techotlist Full Stack Developer – AI/ML take-home assignment.
+Built using **React**, **Node.js**, **Express.js**, **PostgreSQL**, and **Gemini AI**, the application streamlines resume screening and helps recruiters quickly identify qualified candidates.
 
 ---
 
-# Demo
+## ✨ Features
 
-GitHub Repository:
+### 📄 Resume Analysis
 
-https://github.com/alwaysabhishektiwari/resume-analyzer
+- Upload Resume (PDF)
+- Paste Job Description
+- AI-powered Resume Skill Extraction
+- AI-powered Job Description Skill Extraction
+- Skill Matching & Gap Analysis
+- ATS Match Score Calculation
 
----
+### 🤖 AI Candidate Evaluation
 
-# Features
-
-## Assignment 1 – Skill Gap Checker
-
-✔ Upload Resume (PDF)
-
-✔ Paste Job Description
-
-✔ AI-based Resume Skill Extraction
-
-✔ AI-based Job Description Skill Extraction
-
-✔ Matched Skills
-
-✔ Missing Skills
-
-✔ Match Percentage
+- AI-generated Hiring Verdict
+- Qualified / Almost There / Not Yet
+- Three AI-generated evaluation reasons
+- Candidate skill compatibility analysis
 
 ---
 
-## Assignment 2 – AI Fit Verdict
+## 🛠 Tech Stack
 
-Based on the comparison, the application generates:
-
-- Qualified
-- Almost There
-- Not Yet
-
-along with three concise reasons explaining the decision.
-
----
-
-# Example Output
-
-Resume Skills
-
-```
-React
-TypeScript
-Node.js
-Express
-MongoDB
-Docker
-```
-
-Job Description Skills
-
-```
-React
-Node.js
-Docker
-AWS
-Kubernetes
-```
-
-Matched Skills
-
-```
-React
-Node.js
-Docker
-```
-
-Missing Skills
-
-```
-AWS
-Kubernetes
-```
-
-Match Percentage
-
-```
-60%
-```
-
-Verdict
-
-```
-Almost There
-```
-
-Reasons
-
-```
-• Strong backend development skills.
-
-• Good experience with Node.js and Docker.
-
-• Missing AWS and Kubernetes experience.
-```
-
----
-
-# Tech Stack
-
-## Frontend
+### Frontend
 
 - React
 - TypeScript
 - Axios
 - CSS
 
----
-
-## Backend
+### Backend
 
 - Node.js
 - Express.js
+- REST APIs
+- express-fileupload
 
----
+### Database
 
-## AI
+- PostgreSQL
 
-- Google Gemini API
+### AI
 
----
+- Google Gemini AI API
 
-## PDF Parsing
+### Utilities
 
 - pdf-parse
 
 ---
 
-## File Upload
+## 📂 Project Structure
 
-- express-fileupload
-
----
-
-# Project Structure
-
-```
-resume-analyzer
+```text
+AI-Resume-Screening-SaaS
 │
 ├── client
 │   ├── src
-│   │   ├── App.tsx
-│   │   ├── main.tsx
-│   │   └── App.css
-│   │
+│   ├── public
 │   └── package.json
 │
 ├── server
 │   ├── controllers
-│   │   └── uploadController.js
-│   │
 │   ├── routes
-│   │   └── upload.js
-│   │
 │   ├── utils
-│   │   ├── pdfReader.js
-│   │   └── skillExtractor.js
-│   │
 │   ├── uploads
 │   ├── index.js
 │   └── package.json
@@ -179,128 +79,160 @@ resume-analyzer
 
 ---
 
-# Workflow
+## ⚙️ Application Workflow
 
-```
+```text
 Upload Resume PDF
-          │
-          ▼
-Extract Text from PDF
-          │
-          ▼
+        │
+        ▼
+Extract Resume Text
+        │
+        ▼
 Gemini AI extracts Resume Skills
-          │
-          ▼
+        │
+        ▼
 Gemini AI extracts JD Skills
-          │
-          ▼
+        │
+        ▼
 Compare Skills
-          │
-          ▼
-Calculate Match %
-          │
-          ▼
-Generate Verdict
-          │
-          ▼
-Display Result
+        │
+        ▼
+Calculate ATS Match Score
+        │
+        ▼
+Generate AI Hiring Verdict
+        │
+        ▼
+Display Results
 ```
 
 ---
 
-# Installation
+## 📊 Example Output
 
-## Clone Repository
+### Resume Skills
+
+```text
+React
+Node.js
+Express.js
+PostgreSQL
+Docker
+JWT
+```
+
+### Job Description Skills
+
+```text
+React
+Node.js
+Docker
+AWS
+PostgreSQL
+```
+
+### Matched Skills
+
+```text
+React
+Node.js
+Docker
+PostgreSQL
+```
+
+### Missing Skills
+
+```text
+AWS
+```
+
+### ATS Match Score
+
+```text
+80%
+```
+
+### Verdict
+
+```text
+Qualified
+```
+
+---
+
+## 🚀 Getting Started
+
+### Clone Repository
 
 ```bash
-git clone https://github.com/alwaysabhishektiwari/resume-analyzer.git
-```
+git clone https://github.com/alwaysabhishektiwari/AI-Resume-Screening-SaaS.git
 
-```
-cd resume-analyzer
+cd AI-Resume-Screening-SaaS
 ```
 
 ---
 
-# Backend Setup
+## Backend Setup
 
-```
+```bash
 cd server
-```
-
-Install dependencies
-
-```bash
 npm install
 ```
 
-Create a `.env` file inside the `server` directory.
+Create a `.env` file
 
-```
+```env
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
 
-Start backend
+Run the backend
 
 ```bash
 npm run dev
 ```
 
-Backend runs on
+Backend
 
-```
+```text
 http://localhost:5000
 ```
 
 ---
 
-# Frontend Setup
+## Frontend Setup
 
-```
+```bash
 cd client
-```
-
-Install dependencies
-
-```bash
 npm install
-```
-
-Run frontend
-
-```bash
 npm run dev
 ```
 
-Frontend runs on
+Frontend
 
-```
+```text
 http://localhost:5173
 ```
 
 ---
 
-# API Endpoint
+## API Endpoint
 
-## Upload Resume
+### Analyze Resume
 
-```
+```http
 POST /api/upload
 ```
 
-### Request
+#### Request
 
 Multipart Form Data
 
+```text
+resume : PDF
+jobDescription : String
 ```
-resume : PDF file
 
-jobDescription : string
-```
-
----
-
-### Response
+#### Response
 
 ```json
 {
@@ -308,116 +240,71 @@ jobDescription : string
   "jdSkills": [],
   "matchedSkills": [],
   "missingSkills": [],
-  "matchPercentage": 75,
-  "verdict": "Almost There",
+  "matchPercentage": 82,
+  "verdict": "Qualified",
   "reasons": []
 }
 ```
 
 ---
 
-# Match Calculation
+## 📈 ATS Match Score
 
-```
-Match Percentage
-
-=
+```text
+ATS Score =
 
 Matched Skills
-------------------------- × 100
-Total JD Skills
+--------------------------- × 100
+Required JD Skills
 ```
 
 ---
 
-# Verdict Logic
+## 🧠 Verdict Logic
 
-| Match % | Verdict |
-|----------|----------|
-| 80% - 100% | Qualified |
-| 50% - 79% | Almost There |
+| Match Score | Verdict |
+|-------------|----------|
+| 80–100% | Qualified |
+| 50–79% | Almost There |
 | Below 50% | Not Yet |
 
 ---
 
-# Assumptions
+## 🔒 Security
 
-- Resume is uploaded in PDF format.
-- AI extracts only technical skills.
-- Comparison is case-insensitive.
-- Duplicate skills are ignored.
-- Match percentage is based only on required technical skills.
-
----
-
-# Trade-offs
-
-- AI responses may vary slightly depending on prompt interpretation.
-- Matching currently relies on exact skill names and does not include synonym mapping (e.g., "JS" vs "JavaScript").
-- Soft skills are intentionally excluded from scoring to focus on technical fit.
+- Environment variables for API keys
+- Server-side PDF processing
+- Sensitive credentials excluded from Git
+- File upload validation
 
 ---
 
-# Future Improvements
+## 🔮 Future Enhancements
 
-- ATS-style resume score
-- Semantic skill matching (e.g., ReactJS ≈ React)
-- Skill categorization (Frontend, Backend, Cloud, DevOps)
-- PDF report generation
-- Authentication
-- Resume history
-- Multiple resume comparison
-- Deploy frontend and backend
-- Docker support
-
----
-
-# Security
-
-- API keys are stored using environment variables.
-- Sensitive credentials are excluded from version control.
-- Uploaded files are processed server-side and are not permanently stored.
+- User Authentication (JWT)
+- Resume History Dashboard
+- Multiple Resume Comparison
+- Semantic Skill Matching
+- Vector Search (pgvector)
+- RAG-powered Candidate Analysis
+- PDF Report Generation
+- Docker Deployment
+- Cloud Deployment (AWS / Render / Vercel)
 
 ---
 
-# Author
+## 👨‍💻 Author
 
 **Abhishek Tiwari**
 
 MCA (Artificial Intelligence & Machine Learning)
 
-Backend Developer | Full Stack Developer | AI Enthusiast
+Backend Developer • AI Enthusiast
 
-GitHub
+GitHub: https://github.com/alwaysabhishektiwari
 
-https://github.com/alwaysabhishektiwari
-
----
-
-# Assignment Status
-
-## Assignment 1
-
-✅ Resume Upload
-
-✅ AI Skill Extraction
-
-✅ Skill Matching
-
-✅ Missing Skills
-
-✅ Match Percentage
+LinkedIn: https://www.linkedin.com/in/abhishektiwari
 
 ---
 
-## Assignment 2
-
-✅ AI Verdict
-
-✅ Three Reasons
-
-✅ End-to-End Integration
-
----
-
-Thank you for reviewing my submission.
+⭐ If you found this project useful, consider giving it a star.
